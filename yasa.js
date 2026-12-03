@@ -5,7 +5,7 @@
 
   /* ---------- Bagikan ---------- */
   const URL_SHORT = 'https://edsocialclub.vercel.app/yasa';
-  const TEXT = 'Ikut EDrun × Yasa Coffee! Sabtu 20:00, lari santai ±5 km dari dan ke Yasa Coffee, Ngagel, lalu ngopi bareng ☕ Lihat rute 3D-nya:';
+  const TEXT = 'Ikut EDrun × Yasa Coffee! Sabtu 20:00, lari santai ±5 km dari dan ke Yasa Coffee, Ngagel. Dapat refreshment buah & infused water plus diskon 20% minuman ☕ Lihat rute 3D-nya:';
   const toast = $('yaToast');
   let toastTimer = 0;
   const say = (msg) => {
@@ -24,6 +24,32 @@
       try { await navigator.share({ title: 'EDrun × Yasa Coffee', text: TEXT, url: URL_SHORT }); }
       catch (e) { /* dibatalkan */ }
     });
+  }
+
+  /* ---------- Daftar (Google Form) ---------- */
+  // Tempel link Google Form pendaftaran di sini; semua tombol Daftar ikut memakainya
+  const FORM_URL = '';
+  document.querySelectorAll('[data-daftar]').forEach((a) => {
+    if (FORM_URL) { a.href = FORM_URL; a.target = '_blank'; a.rel = 'noopener'; return; }
+    a.addEventListener('click', (e) => { e.preventDefault(); say('Form pendaftaran segera dibuka 🙌'); });
+  });
+
+  // Bar Daftar melayang: muncul setelah hero lewat, sembunyi saat tombol Daftar lain atau footer terlihat
+  const dock = $('yaDock');
+  if (dock) {
+    const seen = new Set();
+    const update = () => {
+      const on = window.scrollY > window.innerHeight * 0.6 && seen.size === 0;
+      dock.classList.toggle('is-on', on);
+      dock.inert = !on;
+      document.body.classList.toggle('has-dock', on);
+    };
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => (en.isIntersecting ? seen.add(en.target) : seen.delete(en.target)));
+      update();
+    });
+    document.querySelectorAll('[data-daftar-inline], .footer').forEach((t) => io.observe(t));
+    addEventListener('scroll', update, { passive: true });
   }
 
   /* ---------- Peta 3D ---------- */

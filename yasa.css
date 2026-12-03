@@ -38,6 +38,63 @@ body:not(.is-loading) .ya-route { animation: ya-draw 3.2s cubic-bezier(.6, .1, .
 .ya-marquee__track i { font-style: normal; color: var(--crema); font-size: .7em; align-self: center; }
 @keyframes ya-marquee { to { transform: translateX(-50%); } }
 
+/* Benefit pelari */
+.ya-badge--perk { background: #d4ff3f; border-color: #2a160c; color: #1a0a05; transition: transform .3s var(--ease); }
+.ya-badge--perk:hover { transform: translateY(-2px) rotate(-1deg); }
+.ya-perks { padding-bottom: 0; }
+.ya-perks__head { margin-bottom: clamp(26px, 4vw, 44px); }
+.ya-perks__head .sp-lead { margin-top: 18px; }
+.ya-perks__grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 20px; align-items: stretch; }
+.ya-perk { position: relative; border-radius: 32px; overflow: hidden; }
+.ya-perk h3 { font-family: 'Anton', sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(30px, 3.4vw, 46px); line-height: 1; margin: 10px 0 12px; }
+.ya-perk p { font-size: 15px; line-height: 1.6; opacity: .8; }
+.ya-perk--fresh { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(18px, 3vw, 30px); align-items: center; padding: clamp(26px, 3.6vw, 44px); background: linear-gradient(150deg, #fffaf2 0%, #e9f6ff 100%); border: 1px solid var(--line); }
+.ya-perk__art { width: clamp(120px, 13vw, 170px); height: auto; overflow: visible; animation: ya-bob 4s ease-in-out infinite alternate; }
+@keyframes ya-bob { to { transform: translateY(-8px) rotate(2deg); } }
+.ya-perk__bubbles circle { animation: ya-bubble 2.6s ease-in infinite; }
+.ya-perk__bubbles circle:nth-child(2) { animation-delay: .7s; } .ya-perk__bubbles circle:nth-child(3) { animation-delay: 1.4s; } .ya-perk__bubbles circle:nth-child(4) { animation-delay: 2s; }
+@keyframes ya-bubble { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: .9; } 100% { transform: translateY(-56px); opacity: 0; } }
+
+/* kupon diskon: sobekan putus-putus dengan dua takik */
+.ya-perk--deal { display: grid; grid-template-columns: auto minmax(0, 1fr); background: var(--espresso); color: #f4e7d4; box-shadow: 0 30px 70px rgba(42,22,12,.25); }
+.ya-deal__stub { position: relative; display: grid; place-content: center; text-align: center; padding: 28px clamp(22px, 3vw, 40px); border-right: 2px dashed rgba(244,231,212,.3); background: linear-gradient(170deg, #c2652a, #8f4318); }
+.ya-deal__stub::before, .ya-deal__stub::after { content: ''; position: absolute; right: -15px; width: 28px; height: 28px; border-radius: 50%; background: var(--bg); }
+.ya-deal__stub::before { top: -14px; } .ya-deal__stub::after { bottom: -14px; }
+.ya-deal__stub strong { font-family: 'Anton', sans-serif; font-weight: 400; font-size: clamp(76px, 8.6vw, 128px); line-height: .85; color: #fff8ee; }
+.ya-deal__stub strong small { font-size: .45em; vertical-align: top; margin-left: 2px; }
+.ya-deal__stub span { font-family: 'Anton', sans-serif; text-transform: uppercase; font-size: clamp(24px, 2.6vw, 34px); letter-spacing: .12em; color: #d4ff3f; }
+.ya-deal__body { padding: clamp(26px, 3.6vw, 40px); }
+.ya-deal__body .sp-eyebrow { color: var(--crema); opacity: 1; }
+.ya-deal__sk { margin-top: 18px; font-size: 11px !important; letter-spacing: .16em; text-transform: uppercase; color: var(--crema); opacity: 1 !important; }
+.ya-deal__steps { list-style: none; display: grid; gap: 10px; margin-top: 10px; }
+.ya-deal__steps li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 12px 12px 12px 14px; border-radius: 18px; background: rgba(244,231,212,.08); border: 1px solid rgba(244,231,212,.12); font-size: 14px; font-weight: 600; }
+.ya-deal__steps b { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; background: #d4ff3f; color: #1a0a05; }
+.ya-deal__steps a { white-space: nowrap; padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; background: #f4e7d4; color: var(--espresso); transition: background .3s, transform .3s var(--ease); }
+.ya-deal__steps a:hover { background: var(--crema); transform: translateY(-2px); }
+.ya-deal__walkin { display: flex; gap: 12px; align-items: flex-start; margin-top: 14px; padding: 12px 14px; border-radius: 18px; border: 1.5px dashed rgba(227,168,102,.55); font-size: 13.5px !important; line-height: 1.5; opacity: 1 !important; }
+.ya-deal__walkin i { font-style: normal; font-size: 18px; line-height: 1.2; }
+.ya-deal__walkin b { color: #d4ff3f; }
+
+/* Tombol daftar */
+.ya-daftar { box-shadow: 0 12px 28px rgba(194,101,42,.35); }
+.ya-daftar:hover { box-shadow: 0 16px 34px rgba(194,101,42,.45); }
+.ya-ghost { display: inline-flex; align-items: center; padding: 14px 24px; border-radius: 999px; border: 1.5px solid rgba(42,22,12,.35); font-size: 14px; font-weight: 600; transition: background .3s, color .3s, border-color .3s; }
+.ya-ghost:hover { background: var(--fg); color: #f4e7d4; border-color: var(--fg); }
+.ya-perks__cta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px 28px; margin-top: 20px; padding: 18px 18px 18px 28px; border-radius: 28px; background: #d4ff3f; color: #1a0a05; }
+.ya-perks__cta p { flex: 1 1 320px; font-size: 15px; line-height: 1.55; }
+.ya-perks__cta .sp-btn { background: var(--espresso); color: #f4e7d4; box-shadow: 0 12px 28px rgba(30,17,10,.3); }
+
+/* bar daftar melayang */
+.ya-dock { position: fixed; z-index: 30; right: 24px; bottom: 24px; display: flex; align-items: center; gap: 18px; padding: 8px 8px 8px 22px; border-radius: 999px; background: var(--espresso); color: #f4e7d4; box-shadow: 0 18px 44px rgba(30,17,10,.38); opacity: 0; transform: translateY(130%); transition: transform .55s var(--ease), opacity .4s; }
+.ya-dock.is-on { opacity: 1; transform: none; }
+.ya-dock__txt { display: grid; gap: 2px; line-height: 1.2; }
+.ya-dock__txt b { font-size: 14px; }
+.ya-dock__txt span { font-size: 12px; opacity: .65; }
+.ya-dock__btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 999px; background: #d4ff3f; color: #1a0a05; font-size: 14px; font-weight: 800; transition: transform .3s var(--ease); }
+.ya-dock__btn:hover { transform: translateX(2px); }
+.ya-dock__btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.has-dock .share-toast { bottom: 100px; }
+
 /* Menu acara */
 .ya-menu { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
 .ya-menu__head .sp-lead { margin-top: 18px; }
@@ -130,7 +187,7 @@ body:not(.is-loading) .ya-route { animation: ya-draw 3.2s cubic-bezier(.6, .1, .
 @media (max-width: 1000px) {
   .ya-hero { grid-template-columns: 1fr; padding-top: 110px; }
   .ya-art { width: min(78%, 380px); order: -1; margin-top: 8px; }
-  .ya-menu, .ya-info { grid-template-columns: 1fr; }
+  .ya-menu, .ya-info, .ya-perks__grid { grid-template-columns: 1fr; }
   .ya-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ya-steps li.is-hot { grid-column: 1 / -1; }
 }
@@ -144,8 +201,22 @@ body:not(.is-loading) .ya-route { animation: ya-draw 3.2s cubic-bezier(.6, .1, .
   .ya-km em, .ya-pin em { display: none; }
   .ya-pin:not(.ya-pin--water) span { top: -26px; }
   .ya-ctrl .ya-btn { flex: 1 1 auto; padding: 10px 12px; }
+  /* benefit: kartu ditumpuk, sobekan kupon pindah ke bawah angka */
+  .ya-perk--fresh { grid-template-columns: 1fr; }
+  .ya-perk--deal { grid-template-columns: 1fr; }
+  .ya-deal__stub { display: flex; align-items: baseline; justify-content: center; gap: 14px; padding: 26px 20px 22px; border-right: 0; border-bottom: 2px dashed rgba(244,231,212,.3); }
+  .ya-deal__stub::before, .ya-deal__stub::after { top: auto; bottom: -15px; }
+  .ya-deal__stub::before { left: -14px; right: auto; } .ya-deal__stub::after { right: -14px; }
+  .ya-deal__steps li { grid-template-columns: auto minmax(0, 1fr); }
+  .ya-deal__steps a { grid-column: 2; justify-self: start; }
+  .ya-perks__cta { padding: 20px; }
+  .ya-perks__cta .sp-btn { width: 100%; justify-content: center; }
+  .ya-dock { left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); justify-content: space-between; border-radius: 22px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ya-art svg, .ya-bean, .ya-steam path, .ya-marquee__track, .ya-runner i { animation: none; }
+  .ya-dock { transition: opacity .2s; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ya-art svg, .ya-bean, .ya-steam path, .ya-marquee__track, .ya-runner i, .ya-perk__art, .ya-perk__bubbles circle { animation: none; }
   .ya-route { stroke-dashoffset: 0; }
 }
