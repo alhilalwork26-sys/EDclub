@@ -5,7 +5,7 @@
 
   /* ---------- Bagikan ---------- */
   const URL_SHORT = 'https://edsocialclub.vercel.app/yasa';
-  const TEXT = 'Ikut EDrun × Yasa Coffee! Sabtu 20:00, lari santai ±5 km dari dan ke Yasa Coffee, Ngagel. Dapat refreshment buah & infused water plus diskon 20% minuman ☕ Lihat rute 3D-nya:';
+  const TEXT = 'Ikut EDrun × Yasa Coffee! Sabtu 19:00, lari santai ±5 km dari dan ke Yasa Coffee, Ngagel. Dapat refreshment buah & infused water plus diskon 20% minuman ☕ Lihat rute 3D-nya:';
   const toast = $('yaToast');
   let toastTimer = 0;
   const say = (msg) => {
