@@ -28,7 +28,7 @@
 
   /* ---------- Daftar (Google Form) ---------- */
   // Tempel link Google Form pendaftaran di sini; semua tombol Daftar ikut memakainya
-  const FORM_URL = '';
+  const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdA07iiL5dhXQfue5SQfeCOU-id2FwG5gAt1si4z08PBJDPrw/viewform';
   document.querySelectorAll('[data-daftar]').forEach((a) => {
     if (FORM_URL) { a.href = FORM_URL; a.target = '_blank'; a.rel = 'noopener'; return; }
     a.addEventListener('click', (e) => { e.preventDefault(); say('Form pendaftaran segera dibuka 🙌'); });
