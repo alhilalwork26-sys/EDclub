@@ -1,4 +1,4 @@
-// EDrun × Yasa Coffee: peta 3D rute loop dari dan ke Yasa Coffee, plus tombol bagikan
+// EDrun × Yasa Coffee: peta 3D rute dari dan ke Yasa Coffee, plus tombol bagikan
 (() => {
   const $ = (id) => document.getElementById(id);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -30,7 +30,7 @@
   const frame = $('yaFrame');
   if (!frame || !window.maplibregl || !window.YASAROUTE) return;
   const coords = window.YASAROUTE.coordinates;
-  const RAD = Math.PI / 180, RUN_MS = 24000;
+  const RAD = Math.PI / 180, RUN_MS = 26000, WATER_M = 2700;
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const haversine = (a, b) => {
     const dLat = (b[1] - a[1]) * RAD, dLng = (b[0] - a[0]) * RAD;
@@ -57,10 +57,22 @@
 
   const bounds = coords.reduce((b, c) => b.extend(c), new maplibregl.LngLatBounds(coords[0], coords[0]));
   const OVERVIEW = { padding: { top: 100, bottom: 110, left: 60, right: 60 }, pitch: 55, bearing: 24 };
-  // cameraForBounds mengabaikan pitch, jadi zoom diperbesar sedikit
+  // cameraForBounds mengabaikan pitch: mulai sedikit lebih dekat, lalu mundur sampai semua titik rute muat di bingkai
   const overviewCamera = () => {
-    const cam = map.cameraForBounds(bounds, { padding: OVERVIEW.padding, bearing: OVERVIEW.bearing, pitch: 0 });
-    return { center: cam.center, zoom: cam.zoom + 0.5, pitch: OVERVIEW.pitch, bearing: OVERVIEW.bearing };
+    const box = map.getContainer().getBoundingClientRect();
+    // di layar sempit rute melebar ke tepi supaya penandanya tidak berdesakan
+    const pad = box.width < 560 ? { top: 90, bottom: 130, left: 18, right: 18 } : OVERVIEW.padding;
+    const cam = map.cameraForBounds(bounds, { padding: pad, bearing: OVERVIEW.bearing, pitch: 0 });
+    const prev = { center: map.getCenter(), zoom: map.getZoom(), pitch: map.getPitch(), bearing: map.getBearing() };
+    const target = (zoom) => ({ center: cam.center, zoom, pitch: OVERVIEW.pitch, bearing: OVERVIEW.bearing });
+    const fits = () => coords.every((c) => {
+      const p = map.project(c);
+      return p.x >= pad.left && p.x <= box.width - pad.right && p.y >= pad.top && p.y <= box.height - pad.bottom;
+    });
+    let zoom = cam.zoom + 0.5;
+    for (let i = 0; i < 15; i++) { map.jumpTo(target(zoom)); if (fits()) break; zoom -= 0.1; }
+    map.jumpTo(prev);
+    return target(zoom);
   };
 
   const map = new maplibregl.Map({
@@ -102,11 +114,12 @@
     map.addLayer({ id: 'run-line', type: 'line', source: 'run', layout: L, paint: { 'line-color': '#e3a866', 'line-width': 6 } });
     map.addLayer({ id: 'run-core', type: 'line', source: 'run', layout: L, paint: { 'line-color': '#fff8ee', 'line-opacity': 0.9, 'line-width': 1.8 } });
 
-    new maplibregl.Marker({ element: el('ya-pin', '<i>☕</i><span>Start &amp; finish · Yasa Coffee</span>') }).setLngLat(coords[0]).addTo(map);
+    new maplibregl.Marker({ element: el('ya-pin', '<i>☕</i><span><em>Start &amp; finish · </em>Yasa Coffee</span>') }).setLngLat(coords[0]).addTo(map);
     for (let k = 1; k * 1000 < total - 300; k++) {
-      new maplibregl.Marker({ element: el('ya-km', `<span>${k} km</span>`) }).setLngLat(pointAt(k * 1000).pos).addTo(map);
+      new maplibregl.Marker({ element: el('ya-km', `<span>${k}<em> km</em></span>`) }).setLngLat(pointAt(k * 1000).pos).addTo(map);
     }
-    new maplibregl.Marker({ element: el('ya-km ya-km--water', '<span>💧 Air minum</span>') }).setLngLat(pointAt(total * 0.55).pos).addTo(map);
+    // Pos air: Indomaret setelah Makam Ngagel, km 2,7
+    new maplibregl.Marker({ element: el('ya-pin ya-pin--water', '<i>💧</i><span>Pos air · km 2,7<small>Indomaret</small></span>') }).setLngLat(pointAt(WATER_M).pos).addTo(map);
 
     map.jumpTo(overviewCamera());
     frame.classList.add('is-ready');

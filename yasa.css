@@ -87,12 +87,18 @@ body:not(.is-loading) .ya-route { animation: ya-draw 3.2s cubic-bezier(.6, .1, .
 .ya-frame:not(.is-running):not(.is-done) .ya-runner { opacity: 0; }
 .ya-km { position: relative; width: 0; height: 0; }
 .ya-km span { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; padding: 5px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; background: #1e110a; color: #f4e7d4; border: 2px solid var(--crema); }
-.ya-km--water span { background: #3fa9ff; border-color: #3fa9ff; color: #04121f; }
-.ya-steps { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 24px; }
+.ya-km em, .ya-pin em { font-style: normal; }
+/* pos air: label di bawah pin supaya tidak menutupi penanda km 3 atau keluar bingkai */
+.ya-pin--water i { left: -14px; top: -14px; width: 28px; height: 28px; font-size: 13px; background: #3fa9ff; border-color: #04121f; }
+.ya-pin--water span { left: 0; top: 18px; transform: translateX(-50%); text-align: center; line-height: 1.25; padding: 5px 11px; border-radius: 12px; font-size: 11px; font-weight: 800; background: #3fa9ff; color: #04121f; }
+.ya-pin--water small { display: block; font-size: 10px; font-weight: 700; opacity: .8; }
+.ya-steps { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 24px; }
 .ya-steps li { display: flex; gap: 12px; align-items: flex-start; padding: 16px; border-radius: 20px; background: rgba(244,231,212,.06); border: 1px solid var(--line); font-size: 14px; line-height: 1.45; }
 .ya-steps b { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; background: var(--acc); color: var(--on-acc); }
 .ya-steps li.is-hot { background: var(--acc); color: var(--on-acc); border-color: var(--acc); }
 .ya-steps li.is-hot b { background: #f4e7d4; }
+.ya-steps li.is-water { background: rgba(63,169,255,.12); border-color: rgba(63,169,255,.55); }
+.ya-steps li.is-water b { background: #3fa9ff; color: #04121f; }
 
 /* Info tempat & bawaan */
 .ya-info { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 20px; }
@@ -126,12 +132,17 @@ body:not(.is-loading) .ya-route { animation: ya-draw 3.2s cubic-bezier(.6, .1, .
   .ya-art { width: min(78%, 380px); order: -1; margin-top: 8px; }
   .ya-menu, .ya-info { grid-template-columns: 1fr; }
   .ya-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ya-steps li.is-hot { grid-column: 1 / -1; }
 }
 @media (max-width: 560px) {
   .ya-steps { grid-template-columns: 1fr; }
   .ya-hud { gap: 12px; padding: 10px 14px 10px 10px; }
   .ya-hud strong { font-size: 24px; }
   .ya-ctrl { right: 16px; bottom: 52px; }
+  /* penanda km jadi bulatan angka supaya tidak saling tumpuk */
+  .ya-km span { width: 24px; height: 24px; padding: 0; display: grid; place-items: center; }
+  .ya-km em, .ya-pin em { display: none; }
+  .ya-pin:not(.ya-pin--water) span { top: -26px; }
   .ya-ctrl .ya-btn { flex: 1 1 auto; padding: 10px 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
